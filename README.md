@@ -1,13 +1,47 @@
 # Points & Stays MCP Server (`com.pointsandstays/travel-fine-print`)
 
-Read-only Model Context Protocol (`streamable-http`) server backed by keyless CC BY 4.0 datasets on [pointsandstays.com](https://pointsandstays.com/data/?ref=mcp).
+Official read-only **Model Context Protocol (`streamable-http`)** server backed by daily-verified, keyless CC BY 4.0 datasets on **[Points & Stays](https://pointsandstays.com/data/?ref=mcp)**.
 
-## Tools
-- `get_live_transfer_bonuses` — Active Dec 2026 credit card transfer bonuses & Dec 31 expiring travel credits countdown.
-- `get_destination_fees_and_alerts` — Cancun VISITAX, Los Cabos `488 MXN` Embrace It tax, Punta Cana `$0` E-Ticket, Jamaica Club Mobay & winter sargassum outlook.
-- `calculate_all_inclusive_true_cost` — True out-of-pocket all-inclusive stay total + pre-filled calculator deep link (`?ref=mcp`).
-- `get_airline_bag_and_delay_rules` — 2026 US airline checked-bag fees, Basic Economy carry-on rules, and US DOT `3h/6h` / EU261 compensation triggers.
-- `get_hotel_resort_fee_waivers` — Hyatt/Hilton/Marriott/IHG award resort-fee waiver & 5th-night-free rules.
+- **Official MCP Registry:** [`com.pointsandstays/travel-fine-print@1.0.0`](https://registry.modelcontextprotocol.io/v0.1/servers?search=pointsandstays) (`status: active`)
+- **Live Remote Endpoint (No API Key / No Sign-In):** `https://pointsandstays-mcp.team-f86.workers.dev/mcp`
+- **Archival Open-Data DOI:** [`10.5281/zenodo.25025260`](https://doi.org/10.5281/zenodo.25025260)
 
-## License
-CC BY 4.0 — Points & Stays Team (`team@pointsandstays.com`).
+## Quick Connect (Claude, Cursor, VS Code, Windsurf)
+
+Add the remote Streamable HTTP server directly to your MCP client config (zero API keys, zero local install):
+
+```json
+{
+  "mcpServers": {
+    "points-and-stays": {
+      "type": "streamable-http",
+      "url": "https://pointsandstays-mcp.team-f86.workers.dev/mcp"
+    }
+  }
+}
+```
+
+Or test directly with `curl`:
+
+```bash
+curl -s https://pointsandstays-mcp.team-f86.workers.dev/
+```
+
+## Available Read-Only Tools (5)
+
+| Tool | Description | Backing Source |
+|---|---|---|
+| `get_live_transfer_bonuses` | Active Dec 2026 credit card points transfer bonuses (Chase, Amex, Capital One), Dec 31 expiring travel credits countdown (including Amex Platinum `$300` FHR 1-night cutoff before Jan 1, 2027), and Q1 Wave cash-vs-points sweet spots. | [`/data/live-dec-2026-offers.json`](https://pointsandstays.com/data/live-dec-2026-offers.json) |
+| `get_destination_fees_and_alerts` | Verified Dec 2026 – Q1 2027 Mexico & Caribbean mandatory tourist taxes (Cancun VISITAX + sanitation tax, Los Cabos `488 MXN` Embrace It tax, Punta Cana `$0` E-Ticket, Jamaica Club Mobay), winter sargassum outlook, and airport transfer rules. | [`/data/live-travel-alerts.json`](https://pointsandstays.com/data/live-travel-alerts.json) |
+| `calculate_all_inclusive_true_cost` | Computes real out-of-pocket total stay cost (mandatory tourist taxes, club upgrades, private transfers, tips) and returns a pre-filled interactive [True-Cost Calculator](https://pointsandstays.com/calculator/?ref=mcp) link. | [`/calculator/`](https://pointsandstays.com/calculator/?ref=mcp) |
+| `get_airline_bag_and_delay_rules` | Verified 2026 US airline checked-bag fees (`$45`/`$55`), Basic Economy carry-on rules, and peak holiday US DOT automatic cash refund triggers (`3h` domestic / `6h` international) + EU261 compensation rules. | [`/data/us-airline-baggage-fees-2026.json`](https://pointsandstays.com/data/us-airline-baggage-fees-2026.json) |
+| `get_hotel_resort_fee_waivers` | Verified 2026 award resort-fee waivers (World of Hyatt, Hilton Honors, Marriott Bonvoy, IHG), 5th-night-free rules, and all-inclusive club-upgrade break-even thresholds. | [`/data/hotel-resort-fee-waivers-2026.json`](https://pointsandstays.com/data/hotel-resort-fee-waivers-2026.json) |
+
+## Open Data & Standards
+- **AI Reading List:** https://pointsandstays.com/llms.txt
+- **OpenAPI 3.1 Spec:** https://pointsandstays.com/openapi.json
+- **Live Dec 2026 Expiring Credits & Bonuses Tracker:** https://pointsandstays.com/live/dec-2026-bonuses-expiring-credits/
+- **Live Mexico & Caribbean Resort Fees & Travel Alerts:** https://pointsandstays.com/live/mexico-caribbean-resort-fees-travel-alerts/
+
+## License & Contact
+CC BY 4.0 — **Points & Stays Team** (`team@pointsandstays.com`).

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.pointsandstays/travel-fine-print",
+  "title": "Points & Stays",
+  "description": "Verified 2026 travel fine print, live transfer bonuses, expiring credits & Mexico/Caribbean fees.",
+  "version": "1.0.0",
+  "websiteUrl": "https://pointsandstays.com/data/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pointsandstays-mcp.team-f86.workers.dev/mcp"
+    }
+  ]
+}
