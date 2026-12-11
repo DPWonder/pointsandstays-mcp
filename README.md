@@ -3,8 +3,13 @@
 Official read-only **Model Context Protocol (`streamable-http`)** server backed by daily-verified, keyless CC BY 4.0 datasets on **[Points & Stays](https://pointsandstays.com/data/?ref=mcp)**.
 
 - **Official MCP Registry:** [`com.pointsandstays/travel-fine-print@1.0.0`](https://registry.modelcontextprotocol.io/v0.1/servers?search=pointsandstays) (`status: active`)
+- **Glama MCP Connector:** [![Points & Stays MCP connector](https://glama.ai/mcp/connectors/com.pointsandstays/travel-fine-print/badges/score.svg)](https://glama.ai/mcp/connectors/com.pointsandstays/travel-fine-print)
 - **Live Remote Endpoint (No API Key / No Sign-In):** `https://pointsandstays-mcp.team-f86.workers.dev/mcp`
 - **Archival Open-Data DOI:** [`10.5281/zenodo.25025260`](https://doi.org/10.5281/zenodo.25025260)
+
+## Try It Online on Glama
+
+Browse our 5 read-only travel tools, inspect our quality score, or test live queries directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector) via our [Glama MCP connector listing](https://glama.ai/mcp/connectors/com.pointsandstays/travel-fine-print).
 
 ## Quick Connect (Claude, Cursor, VS Code, Windsurf)
 
