@@ -103,6 +103,18 @@ const TOOLS = [
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
+  {
+    name: "get_q1_2027_resort_rates",
+    description:
+      "Get live Winter & Q1 2027 Mexico and Caribbean all-inclusive resort rate ranges (Jan–Feb vs March Spring Break), cheapest Jan 5–28 booking windows, peak blackout surges, and excluded tourist taxes for Cancun, Los Cabos, Punta Cana, and Jamaica.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        destination: { type: "string", enum: ["all", "cancun", "los_cabos", "punta_cana", "jamaica"] },
+      },
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
 ];
 
 async function runTool(name: string, args: Record<string, unknown> = {}): Promise<string> {
@@ -247,6 +259,28 @@ async function runTool(name: string, args: Record<string, unknown> = {}): Promis
         resort_fee_waivers: rows,
         club_upgrade_benchmarks: clubs.rows,
         waivers_guide_url: `${SITE}/hotel-cards/which-hotel-programs-waive-resort-fees-on-points-2026/?ref=mcp`,
+      },
+      null,
+      2
+    );
+  }
+
+  if (name === "get_q1_2027_resort_rates") {
+    const data = await fetchJson<Record<string, unknown>>("/data/live-q1-2027-resort-deals.json");
+    const dest = String(args.destination || "all").toLowerCase();
+    const mk: Record<string, string> = { cancun: "cancun", los_cabos: "cabos", punta_cana: "punta cana", jamaica: "jamaica" };
+    const kw = mk[dest] || "";
+    const rows = ((data.destinations as Array<Record<string, unknown>>) || []).filter(
+      (r) => !kw || String(r.destination || "").toLowerCase().includes(kw)
+    );
+    return JSON.stringify(
+      {
+        updated: data.updated_iso,
+        valid_through: data.valid_through,
+        destinations: rows,
+        booking_windows: data.booking_windows,
+        live_deals_url: `${SITE}/live/q1-2027-winter-all-inclusive-resort-deals-wave-season/?ref=mcp`,
+        calculator_url: `${SITE}/calculator/?ref=mcp`,
       },
       null,
       2
