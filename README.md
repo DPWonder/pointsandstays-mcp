@@ -9,7 +9,7 @@ Official read-only **Model Context Protocol (`streamable-http`)** server backed 
 
 ## Try It Online on Glama
 
-Browse our 5 read-only travel tools, inspect our quality score, or test live queries directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector) via our [Glama MCP connector listing](https://glama.ai/mcp/connectors/com.pointsandstays/travel-fine-print).
+Browse our 6 read-only travel tools, inspect our quality score, or test live queries directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector) via our [Glama MCP connector listing](https://glama.ai/mcp/connectors/com.pointsandstays/travel-fine-print).
 
 ## Quick Connect (Claude, Cursor, VS Code, Windsurf)
 
@@ -32,7 +32,7 @@ Or test directly with `curl`:
 curl -s https://pointsandstays-mcp.team-f86.workers.dev/
 ```
 
-## Available Read-Only Tools (5)
+## Available Read-Only Tools (6)
 
 | Tool | Description | Backing Source |
 |---|---|---|
@@ -41,12 +41,14 @@ curl -s https://pointsandstays-mcp.team-f86.workers.dev/
 | `calculate_all_inclusive_true_cost` | Computes real out-of-pocket total stay cost (mandatory tourist taxes, club upgrades, private transfers, tips) and returns a pre-filled interactive [True-Cost Calculator](https://pointsandstays.com/calculator/?ref=mcp) link. | [`/calculator/`](https://pointsandstays.com/calculator/?ref=mcp) |
 | `get_airline_bag_and_delay_rules` | Verified 2026 US airline checked-bag fees (`$45`/`$55`), Basic Economy carry-on rules, and peak holiday US DOT automatic cash refund triggers (`3h` domestic / `6h` international) + EU261 compensation rules. | [`/data/us-airline-baggage-fees-2026.json`](https://pointsandstays.com/data/us-airline-baggage-fees-2026.json) |
 | `get_hotel_resort_fee_waivers` | Verified 2026 award resort-fee waivers (World of Hyatt, Hilton Honors, Marriott Bonvoy, IHG), 5th-night-free rules, and all-inclusive club-upgrade break-even thresholds. | [`/data/hotel-resort-fee-waivers-2026.json`](https://pointsandstays.com/data/hotel-resort-fee-waivers-2026.json) |
+| `get_q1_2027_resort_rates` | Live Winter & Q1 2027 Mexico and Caribbean all-inclusive resort rate ranges (Jan–Feb vs March Spring Break), cheapest Jan 5–28 booking windows, peak blackout surges, and excluded tourist taxes for Cancun, Los Cabos, Punta Cana, and Jamaica. | [`/data/live-q1-2027-resort-deals.json`](https://pointsandstays.com/data/live-q1-2027-resort-deals.json) |
 
 ## Open Data & Standards
 - **AI Reading List:** https://pointsandstays.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://pointsandstays.com/openapi.json
 - **Live Dec 2026 Expiring Credits & Bonuses Tracker:** https://pointsandstays.com/live/dec-2026-bonuses-expiring-credits/
 - **Live Mexico & Caribbean Resort Fees & Travel Alerts:** https://pointsandstays.com/live/mexico-caribbean-resort-fees-travel-alerts/
+- **Live Q1 2027 Winter All-Inclusive Resort Deals & Wave Season Rates:** https://pointsandstays.com/live/q1-2027-winter-all-inclusive-resort-deals-wave-season/
 
 ## License & Contact
 CC BY 4.0 — **Points & Stays Team** (`team@pointsandstays.com`).
