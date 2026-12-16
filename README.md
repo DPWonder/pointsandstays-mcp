@@ -1,4 +1,6 @@
 # Points & Stays MCP Server (`com.pointsandstays/travel-fine-print`)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-dpwonder-pointsandstays-mcp-dc43b5f1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-dpwonder-pointsandstays-mcp-dc43b5f1)
+
 
 Official read-only **Model Context Protocol (`streamable-http`)** server backed by daily-verified, keyless CC BY 4.0 datasets on **[Points & Stays](https://pointsandstays.com/data/?ref=mcp)**.
 
