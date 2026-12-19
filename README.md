@@ -51,4 +51,6 @@ curl -s https://pointsandstays-mcp.team-f86.workers.dev/
 - **Live Q1 2027 Winter All-Inclusive Resort Deals & Wave Season Rates:** https://pointsandstays.com/live/q1-2027-winter-all-inclusive-resort-deals-wave-season/
 
 ## License & Contact
-CC BY 4.0 — **Points & Stays Team** (`team@pointsandstays.com`).
+- **Server Source Code:** `MIT` ([LICENSE](./LICENSE))
+- **Underlying Travel Datasets (`/data/*.json`, CSV):** `CC BY 4.0` (https://creativecommons.org/licenses/by/4.0/)
+- **Maintainer:** **Points & Stays Team** (`team@pointsandstays.com`)
