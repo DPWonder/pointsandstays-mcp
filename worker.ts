@@ -75,11 +75,15 @@ const TOOLS = [
   {
     name: "get_live_transfer_bonuses",
     description:
-      "Get active December 2026 credit card points transfer bonuses (Chase, Amex, Capital One), Dec 31 expiring travel card credits countdown (including Dec 27 posting cutoff & Amex Platinum $300 FHR 1-night cutoff before Jan 1, 2027), and Q1 Wave cash-vs-points sweet spots.",
+      "Retrieve active December 2026 credit card points transfer bonuses (Chase, Amex, Capital One), Dec 31 expiring credit deadlines ($300 Amex Platinum FHR 1-night cutoff before Jan 1, 2027 and Dec 27 posting deadline), and weekly cash-vs-points sweet spots. Use whenever a traveler asks about expiring 2026 card credits, point transfer bonuses, or Dec 2026 holiday hotel value; do not use for airline baggage fees (use get_airline_bag_and_delay_rules) or destination taxes (use get_destination_fees_and_alerts).",
     inputSchema: {
       type: "object",
       properties: {
-        issuer: { type: "string", description: "Optional filter by issuer (amex, chase, capital one)" },
+        issuer: {
+          type: "string",
+          enum: ["amex", "chase", "capital one", "citi", "bilt"],
+          description: "Optional card issuer filter to narrow transfer bonuses (omit for all issuers).",
+        },
       },
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
