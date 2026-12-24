@@ -13,10 +13,10 @@ const SERVER_INFO = {
 };
 
 const PARTNER_URLS: Record<string, string> = {
-  "expedia_resorts": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FDestinations-In-Quintana-Roo.d6050648.Hotel-Destinations&camref=1110l3vMWZ&creativeref=1100l68075&adref=PZ6wCF_WMr",
-  "expedia_los_cabos": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FLos-Cabos-Hotels.d180015.Travel-Guide-Hotels&camref=1110l3vMWZ&creativeref=1100l68075&adref=PZiAYCNXBl",
+  "expedia_resorts": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DCancun%2C%20Quintana%20Roo%2C%20Mexico&camref=1110l3vMWZ&creativeref=1100l68075&adref=PZ6wCF_WMr",
+  "expedia_los_cabos": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DLos%20Cabos%2C%20Baja%20California%20Sur%2C%20Mexico&camref=1110l3vMWZ&creativeref=1100l68075&adref=PZiAYCNXBl",
   "expedia_punta_cana": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FPunta-Cana-Hotels.d601906.Travel-Guide-Hotels&camref=1110l3vMWZ&creativeref=1100l68075&adref=PZnILiLCMH",
-  "expedia_jamaica": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FMontego-Bay-Hotels.d180012.Travel-Guide-Hotels&camref=1110l3vMWZ&creativeref=1100l68075&adref=PZ60UciVMG",
+  "expedia_jamaica": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DMontego%20Bay%2C%20Jamaica&camref=1110l3vMWZ&creativeref=1100l68075&adref=PZ60UciVMG",
   "stay22_atelier_pm": "https://www.stay22.com/allez/booking?aid=pointsandstays&campaign=atelier_playa_mujeres&address=Cancun%2C%20Quintana%20Roo%2C%20Mexico",
   "stay22_los_cabos": "https://www.stay22.com/allez/booking?aid=pointsandstays&campaign=los_cabos_resorts&address=Los%20Cabos%2C%20Baja%20California%20Sur%2C%20Mexico",
   "stay22_secrets_cap_cana": "https://www.stay22.com/allez/booking?aid=pointsandstays&campaign=secrets_cap_cana&address=Cap%20Cana%2C%20Punta%20Cana%2C%20Dominican%20Republic",
@@ -33,9 +33,9 @@ const PARTNER_URLS: Record<string, string> = {
   "airhelp_claim": "https://airhelp.tpx.lt/Yd2tIXaw",
   "tp_saily_esim": "https://saily.tpx.lt/hnZnOK3i",
   "viator_cancun_transfers": "https://www.getyourguide.com/cancun-l150/cancun-airport-one-way-or-round-trip-airport-transfer-t561697/?partner_id=WL2CGAO&utm_medium=online_publisher",
-  "gyg_cabos_transfers": "https://www.getyourguide.com/cabo-san-lucas-l189/airport-transfers-tc203/?partner_id=WL2CGAO&utm_medium=online_publisher",
-  "gyg_punta_cana_transfers": "https://www.getyourguide.com/punta-cana-l411/airport-transfers-tc203/?partner_id=WL2CGAO&utm_medium=online_publisher",
-  "gyg_jamaica_transfers": "https://www.getyourguide.com/montego-bay-l413/airport-transfers-tc203/?partner_id=WL2CGAO&utm_medium=online_publisher",
+  "gyg_cabos_transfers": "https://www.getyourguide.com/s/?q=Los+Cabos+airport+transfer&partner_id=WL2CGAO&utm_medium=online_publisher",
+  "gyg_punta_cana_transfers": "https://www.getyourguide.com/s/?q=Punta+Cana+airport+transfer&partner_id=WL2CGAO&utm_medium=online_publisher",
+  "gyg_jamaica_transfers": "https://www.getyourguide.com/s/?q=Montego+Bay+airport+transfer&partner_id=WL2CGAO&utm_medium=online_publisher",
   "welcome_pickups_cancun": "https://tpx.lt/Q8RvvVeS",
   "rakuten_livtours": "https://click.linksynergy.com/fs-bin/click?id=F94V9csOJK0&offerid=1906438.3&type=3&subid=0",
   "tp_economybookings": "https://economybookings.tpx.lt/U7MW7TTp"
