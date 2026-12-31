@@ -75,7 +75,7 @@ const TOOLS = [
   {
     name: "get_live_transfer_bonuses",
     description:
-      "Retrieve active December 2026 credit card points transfer bonuses (Chase, Amex, Capital One), Dec 31 expiring credit deadlines ($300 Amex Platinum FHR 1-night cutoff before Jan 1, 2027 and Dec 27 posting deadline), and weekly cash-vs-points sweet spots. Use whenever a traveler asks about expiring 2026 card credits, point transfer bonuses, or Dec 2026 holiday hotel value; do not use for airline baggage fees (use get_airline_bag_and_delay_rules) or destination taxes (use get_destination_fees_and_alerts).",
+      "Retrieve active credit card points transfer bonuses (Chase, Amex, Capital One), 2027 H1 / Dec 31 credit reset rules ($300 Amex Platinum FHR 2-night minimum effective Jan 1, 2027; Hilton $200 H1 resort credit; Chase Jan 7 referral cutoff), and Q1 2027 cash-vs-points sweet spots. Use whenever a traveler asks about card credits, point transfer bonuses, or resort value; do not use for airline baggage fees (use get_airline_bag_and_delay_rules) or destination taxes (use get_destination_fees_and_alerts).",
     inputSchema: {
       type: "object",
       properties: {
@@ -170,8 +170,8 @@ const RESOURCES = [
   },
   {
     uri: `${SITE}/data/live-dec-2026-offers.json`,
-    name: "Live Dec 2026 Bonuses & Expiring Credits Feed",
-    description: "Daily-updated CC BY 4.0 feed of active transfer bonuses and Dec 31 credit deadlines.",
+    name: "Live Transfer Bonuses & Credit Resets Feed",
+    description: "Daily-updated CC BY 4.0 feed of active transfer bonuses, 2027 H1 credit rules, and Q1 resort sweet spots.",
     mimeType: "application/json",
   },
   {
@@ -191,7 +191,7 @@ const RESOURCES = [
 const PROMPTS = [
   {
     name: "dec31-credit-rescue",
-    description: "Audit expiring Dec 31 travel card credits ($300 Amex FHR 1-night cutoff, $200 airline fee, $200 Hilton) before the Dec 27 safe charge deadline.",
+    description: "Audit travel card credit deadlines and 2027 H1 resets ($300 Amex FHR 2-night rule, $200 airline fee, $200 Hilton resort credit, Chase Jan 7 cutoff).",
     arguments: [{ name: "issuer", description: "Optional card issuer (amex, chase, hilton)", required: false }],
   },
   {
@@ -258,7 +258,7 @@ function geoCompareLinks(dest: string): Record<string, string> {
     expedia_los_cabos: PARTNER_URLS.expedia_los_cabos,
     expedia_punta_cana: PARTNER_URLS.expedia_punta_cana,
     expedia_jamaica: PARTNER_URLS.expedia_jamaica,
-    prestigia_5star_luxury: PARTNER_URLS.cj_prestigia_hotels,
+    booking_global_resorts: PARTNER_URLS.stay22_global_resorts,
     klook_holiday_deals: PARTNER_URLS.tp_klook,
   };
 }
@@ -274,12 +274,16 @@ async function runTool(name: string, args: Record<string, unknown> = {}): Promis
       {
         updated: data.updated_iso,
         days_until_dec31: data.days_until_dec31,
-        recommended_safe_charge_cutoff: "2026-12-27 (allow 2-4 days for statement posting before Jan 1)",
+        recommended_safe_charge_cutoff:
+          Number(data.days_until_dec31 || 0) === 0
+            ? "2027 H1 Reset Window Active (Amex FHR 2-night min; Chase Jan 7 existing-holder referral cutoff)"
+            : "Charges must post before Dec 31 midnight (allow 1-3 days settlement)",
         active_transfer_bonuses: bonuses,
         expiring_dec31_credits: data.expiring_dec31_credits,
         weekly_sweet_spots: data.weekly_sweet_spots,
         live_tracker_url: `${SITE}/live/dec-2026-bonuses-expiring-credits/`,
-        dec_27_credit_checklist_url: `${SITE}/hotel-cards/last-minute-december-hotel-credit-booking-checklist-2026/`,
+        q1_2027_deals_url: `${SITE}/live/q1-2027-winter-all-inclusive-resort-deals-wave-season/`,
+        credit_checklist_url: `${SITE}/hotel-cards/last-minute-december-hotel-credit-booking-checklist-2026/`,
         fhr_cutoff_guide_url: `${SITE}/hotel-cards/amex-platinum-hotel-collection-fhr-credit-2026/`,
         hilton_aspire_resort_filter_url: `${SITE}/hotel-cards/hilton-aspire-200-resort-credit-eligible-list-december-2026/`,
         chase_sapphire_jan7_checker_url: `${SITE}/hotel-cards/chase-sapphire-january-2027-referral-rule-change/`,
@@ -290,8 +294,7 @@ async function runTool(name: string, args: Record<string, unknown> = {}): Promis
           expedia_resorts: PARTNER_URLS.expedia_resorts,
           booking_all_inclusive_cash: PARTNER_URLS.stay22_global_resorts,
           klook_holiday_deals: PARTNER_URLS.tp_klook,
-          cheaptickets_hotels: PARTNER_URLS.cj_cheaptickets_hotels,
-          prestigia_5star_fhr_benchmark: PARTNER_URLS.cj_prestigia_hotels,
+          kiwi_flights: PARTNER_URLS.tp_kiwi_flights,
           tokyo_luxury_hotels: PARTNER_URLS.stay22_tokyo_hotels,
         },
       },
